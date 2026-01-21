@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Light Mode Test</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>Light Mode Test</h1>
+            <p class="subtitle">If you see this with a white background, light mode is working!</p>
+        </div>
+
+        <div class="card">
+            <h2>Test Card</h2>
+            <p>This card should have a white background with a subtle shadow.</p>
+            <button class="btn">Test Button</button>
+        </div>
+
+        <div style="margin-top: 2rem; padding: 1rem; background: var(--bg-secondary); border-radius: 0.5rem;">
+            <h3>Color Variables Test:</h3>
+            <ul>
+                <li>Background Main: <span
+                        style="background: var(--bg-main); padding: 0.25rem 0.5rem; border: 1px solid #ccc;">var(--bg-main)</span>
+                </li>
+                <li>Background Secondary: <span
+                        style="background: var(--bg-secondary); padding: 0.25rem 0.5rem; border: 1px solid #ccc;">var(--bg-secondary)</span>
+                </li>
+                <li>Text Primary: <span
+                        style="color: var(--text-primary); font-weight: bold;">var(--text-primary)</span></li>
+                <li>Primary Color: <span
+                        style="background: var(--primary); color: white; padding: 0.25rem 0.5rem; border-radius: 0.25rem;">var(--primary)</span>
+                </li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 2rem;">
+            <h3>What you should see:</h3>
+            <ul style="color: var(--text-secondary); line-height: 1.8;">
+                <li>White background (not dark)</li>
+                <li>Dark text (readable)</li>
+                <li>Indigo button</li>
+                <li>Light gray secondary background</li>
+                <li>Clean, modern design</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Log CSS variables to console
+        const root = document.documentElement;
+        const styles = getComputedStyle(root);
+        console.log('=== CSS Variables ===');
+        console.log('--bg-main:', styles.getPropertyValue('--bg-main'));
+        console.log('--bg-secondary:', styles.getPropertyValue('--bg-secondary'));
+        console.log('--text-primary:', styles.getPropertyValue('--text-primary'));
+        console.log('--primary:', styles.getPropertyValue('--primary'));
+        console.log('Background color:', styles.getPropertyValue('background-color'));
+
+        // Display on page
+        const info = document.createElement('div');
+        info.style.cssText = 'position: fixed; bottom: 10px; right: 10px; background: #000; color: #fff; padding: 1rem; border-radius: 0.5rem; font-size: 0.875rem; max-width: 300px;';
+        info.innerHTML = `
+            <strong>Debug Info:</strong><br>
+            bg-main: ${styles.getPropertyValue('--bg-main')}<br>
+            text-primary: ${styles.getPropertyValue('--text-primary')}<br>
+            primary: ${styles.getPropertyValue('--primary')}<br>
+            <br>
+            <strong>Body bg:</strong> ${styles.getPropertyValue('background-color')}
+        `;
+        document.body.appendChild(info);
+    </script>
+</body>
+
+</html>

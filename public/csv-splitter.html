@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>CSV Splitter - Split Large CSV Files Online Free | CSV Master</title>
+    <meta name="title" content="CSV Splitter - Split Large CSV Files Online Free | CSV Master">
+    <meta name="description"
+        content="Split large CSV files into smaller chunks based on row count. Free online CSV splitter tool. Process big datasets easily in your browser.">
+    <meta name="keywords"
+        content="split csv file, csv splitter, divide csv, split large csv, csv file divider, break csv into parts">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://csvmaster.com/csv-splitter.html">
+    <meta property="og:title" content="CSV Splitter - Split Large CSV Files Online Free">
+    <meta property="og:description" content="Split large CSV files into smaller chunks. Free online tool.">
+    <meta property="og:image" content="/logo.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://csvmaster.com/csv-splitter.html">
+    <meta property="twitter:title" content="CSV Splitter - Split Large CSV Files Online Free">
+    <meta property="twitter:description" content="Split large CSV files into smaller chunks. Free online tool.">
+    <meta property="twitter:image" content="/logo.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/logo.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Enhanced Styles -->
+    <link rel="stylesheet" href="/styles.css">
+
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <a href="/" class="logo">
+                <img src="/logo.png" alt="CSV Master Logo">
+                <span class="logo-text">CSV Master</span>
+            </a>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/csv-viewer.html">CSV Viewer</a>
+                <a href="/column-extractor.html">Column Extractor</a>
+                <a href="/csv-splitter.html">CSV Splitter</a>
+                <a href="/data-converter.html">Data Converter</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h1>CSV Splitter</h1>
+            <p class="subtitle">Split large CSV files into smaller, manageable chunks</p>
+        </div>
+
+        <div id="app">
+            <div id="upload-section">
+                <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                    <h2>✂️ Upload CSV File</h2>
+                    <p style="color: #a1a1aa; margin-top: 1rem;">Click to select or drag and drop your CSV file</p>
+                    <input type="file" id="fileInput" accept=".csv" style="display: none;">
+                </div>
+            </div>
+
+            <div id="splitter-section" class="hidden">
+                <div class="card">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3 id="fileName"></h3>
+                        <button class="btn btn-secondary" onclick="clearFile()">Clear File</button>
+                    </div>
+
+                    <div class="info-box">
+                        <p><strong>Total Rows:</strong> <span id="totalRows">0</span></p>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="rowsPerFile">Rows per file:</label>
+                        <input type="number" id="rowsPerFile" value="1000" min="1" oninput="calculateFiles()">
+                    </div>
+
+                    <div class="info-box">
+                        <p><strong>Number of files that will be created:</strong> <span id="fileCount">0</span></p>
+                    </div>
+
+                    <div style="margin-top: 2rem; text-align: right;">
+                        <button class="btn" onclick="splitAndDownload()">Split and Download Files</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEO Content Section -->
+        <div class="content-section">
+            <h2>Split Large CSV Files Online - Free CSV Splitter Tool</h2>
+            <p>
+                CSV Master's CSV Splitter is a powerful, free online tool that divides large CSV files into multiple
+                smaller files based on the number of rows you specify. Perfect for meeting file size limits, processing
+                data in batches, or distributing datasets across multiple systems. All processing happens securely in
+                your browser.
+            </p>
+
+            <h3>What is CSV Splitting?</h3>
+            <p>
+                CSV splitting is the process of dividing a large CSV file into multiple smaller files, each containing a
+                specified number of rows. The original column headers are preserved in each split file, ensuring that
+                every file is a complete, properly formatted CSV ready to use. This is essential when working with large
+                datasets that exceed size limits or need to be processed in smaller batches.
+            </p>
+
+            <h3>Why Split CSV Files?</h3>
+            <p>
+                There are many practical reasons to split large CSV files:
+            </p>
+            <ul>
+                <li><strong>Email Attachment Limits:</strong> Most email services limit attachment sizes to 10-25MB.
+                    Split large files to stay within limits</li>
+                <li><strong>Database Import Restrictions:</strong> Many database tools have row limits per import
+                    operation</li>
+                <li><strong>Application Performance:</strong> Smaller files load faster and are easier to work with in
+                    spreadsheet applications</li>
+                <li><strong>Batch Processing:</strong> Process large datasets in manageable chunks for better
+                    performance</li>
+                <li><strong>Team Distribution:</strong> Divide work among team members by splitting data into equal
+                    portions</li>
+                <li><strong>Cloud Storage Limits:</strong> Some cloud services have file size restrictions</li>
+                <li><strong>Memory Management:</strong> Prevent applications from crashing when opening very large files
+                </li>
+            </ul>
+
+            <h3>Key Features</h3>
+            <ul>
+                <li><strong>Custom Row Count:</strong> Specify exactly how many rows you want per file</li>
+                <li><strong>Automatic File Count:</strong> See how many files will be created before splitting</li>
+                <li><strong>Preserves Headers:</strong> Column headers are automatically included in each split file
+                </li>
+                <li><strong>Sequential Naming:</strong> Files are named split_1_filename.csv, split_2_filename.csv, etc.
+                </li>
+                <li><strong>Batch Download:</strong> All split files download automatically to your Downloads folder
+                </li>
+                <li><strong>No File Size Limits:</strong> Split CSV files of any size</li>
+                <li><strong>100% Secure:</strong> All processing happens in your browser - no server uploads</li>
+            </ul>
+
+            <h3>How to Split CSV Files</h3>
+            <p><strong>Step 1:</strong> Upload your CSV file by clicking the upload area or dragging and dropping</p>
+            <p><strong>Step 2:</strong> The tool shows your total row count</p>
+            <p><strong>Step 3:</strong> Enter the number of rows you want per file (e.g., 1000)</p>
+            <p><strong>Step 4:</strong> See how many files will be created</p>
+            <p><strong>Step 5:</strong> Click "Split and Download Files" - all files download automatically</p>
+
+            <h3>Example Scenarios</h3>
+
+            <p><strong>Scenario 1: Email Attachment Limit</strong></p>
+            <p><em>Problem:</em> You have a 50,000-row CSV file (15MB) but email only allows 10MB attachments.</p>
+            <p><em>Solution:</em> Split into 3 files of ~17,000 rows each. Each file will be under 5MB and easy to
+                email.</p>
+
+            <p><strong>Scenario 2: Database Import Limit</strong></p>
+            <p><em>Problem:</em> Your database import tool has a 10,000 row limit per import.</p>
+            <p><em>Solution:</em> Set rows per file to 10,000. Import each split file separately to stay within limits.
+            </p>
+
+            <p><strong>Scenario 3: Team Distribution</strong></p>
+            <p><em>Problem:</em> You need to distribute 100,000 customer records among 10 team members.</p>
+            <p><em>Solution:</em> Split into 10 files of 10,000 rows each. Each team member gets one file to process.
+            </p>
+
+            <p><strong>Scenario 4: Performance Optimization</strong></p>
+            <p><em>Problem:</em> Excel crashes when opening your 200,000-row CSV file.</p>
+            <p><em>Solution:</em> Split into smaller files of 25,000 rows each for better performance and stability.</p>
+
+            <h3>File Naming Convention</h3>
+            <p>
+                Split files are automatically named using a clear, sequential pattern:
+            </p>
+            <ul>
+                <li>Original file: <code>customers.csv</code></li>
+                <li>Split file 1: <code>split_1_customers.csv</code></li>
+                <li>Split file 2: <code>split_2_customers.csv</code></li>
+                <li>Split file 3: <code>split_3_customers.csv</code></li>
+            </ul>
+            <p>
+                This naming convention makes it easy to identify and organize your split files.
+            </p>
+
+            <h3>Common Use Cases</h3>
+            <ul>
+                <li>Meet email attachment size limits for data sharing</li>
+                <li>Process large datasets in smaller batches for better performance</li>
+                <li>Import data into systems with row limits per operation</li>
+                <li>Distribute data across multiple databases or servers</li>
+                <li>Create manageable files for team members to work on</li>
+                <li>Split data for parallel processing in analytics tools</li>
+                <li>Reduce memory usage when working with very large files</li>
+                <li>Create backup copies in smaller, more manageable chunks</li>
+                <li>Prepare data for cloud storage with file size limits</li>
+                <li>Split transaction logs for easier analysis by time period</li>
+            </ul>
+
+            <h3>Privacy and Security</h3>
+            <p>
+                Your data privacy is our top priority. When you upload a CSV file to the CSV Splitter, all processing
+                happens entirely in your web browser using JavaScript. No data is sent to our servers, stored in
+                databases, or shared with third parties. The split files are created locally on your device and
+                downloaded directly to your Downloads folder. Once you close the browser tab, all data is immediately
+                cleared from memory.
+            </p>
+
+            <h3>Tips for Best Results</h3>
+            <ul>
+                <li>Calculate rows per file based on your target file size (e.g., 1000 rows ≈ 100KB for typical data)
+                </li>
+                <li>Keep your original file as a backup before splitting</li>
+                <li>Use consistent row counts for easier data management</li>
+                <li>Consider your target system's import limits when choosing row count</li>
+                <li>Check your Downloads folder - all split files download there automatically</li>
+            </ul>
+
+            <h3>Frequently Asked Questions</h3>
+            <p><strong>Q: How are the split files named?</strong></p>
+            <p>A: Files are named sequentially as split_1_yourfilename.csv, split_2_yourfilename.csv, etc. This makes it
+                easy to identify and organize your split files.</p>
+
+            <p><strong>Q: Are column headers included in each file?</strong></p>
+            <p>A: Yes! Each split file includes the column headers from your original CSV, so every file is a complete,
+                properly formatted CSV ready to use.</p>
+
+            <p><strong>Q: What if my row count doesn't divide evenly?</strong></p>
+            <p>A: No problem! The last file will contain the remaining rows. For example, if you have 1,250 rows and
+                split by 500, you'll get 2 files with 500 rows and 1 file with 250 rows.</p>
+
+            <p><strong>Q: Can I split very large files?</strong></p>
+            <p>A: Yes! CSV Splitter can handle files of any size. All processing happens in your browser, so there are
+                no server-side limitations.</p>
+
+            <p><strong>Q: How do I combine split files back together?</strong></p>
+            <p>A: You can use command-line tools (like cat on Unix/Linux) or spreadsheet applications to combine files.
+                However, CSV Splitter is designed for splitting only - we recommend keeping your original file as a
+                backup.</p>
+
+            <p><strong>Q: Where do the split files download to?</strong></p>
+            <p>A: All split files download to your browser's default Downloads folder, typically
+                /Users/[username]/Downloads/ on Mac or C:\Users\[username]\Downloads\ on Windows.</p>
+
+            <h3>Related Tools</h3>
+            <p>Explore our other free CSV tools:</p>
+            <ul>
+                <li><a href="/csv-viewer.html" style="color: #6366f1;">CSV Viewer</a> - View and browse CSV files with
+                    paginated interface</li>
+                <li><a href="/column-extractor.html" style="color: #6366f1;">Column Extractor</a> - Extract specific
+                    columns from CSV files</li>
+                <li><a href="/data-converter.html" style="color: #6366f1;">Data Converter</a> - Convert CSV to JSON,
+                    XML, and other formats</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 CSV Master. All rights reserved. | <a href="/" style="color: #6366f1;">Home</a> | <a
+                href="/about.html" style="color: #6366f1;">About</a> | <a href="/contact.html"
+                style="color: #6366f1;">Contact</a></p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="/common.js"></script>
+    <script>
+        let csvData = [];
+        let originalFileName = '';
+
+        document.getElementById('fileInput').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            originalFileName = file.name.replace('.csv', '');
+
+            Papa.parse(file, {
+                header: true,
+                skipEmptyLines: true,
+                complete: function (results) {
+                    csvData = results.data;
+                    document.getElementById('fileName').textContent = file.name;
+                    document.getElementById('totalRows').textContent = csvData.length.toLocaleString();
+                    document.getElementById('upload-section').classList.add('hidden');
+                    document.getElementById('splitter-section').classList.remove('hidden');
+                    calculateFiles();
+                }
+            });
+        });
+
+        function calculateFiles() {
+            const rowsPerFile = parseInt(document.getElementById('rowsPerFile').value) || 1;
+            const fileCount = Math.ceil(csvData.length / rowsPerFile);
+            document.getElementById('fileCount').textContent = fileCount;
+        }
+
+        function splitAndDownload() {
+            const rowsPerFile = parseInt(document.getElementById('rowsPerFile').value);
+
+            if (!rowsPerFile || rowsPerFile < 1) {
+                alert('Please enter a valid number of rows per file');
+                return;
+            }
+
+            const totalFiles = Math.ceil(csvData.length / rowsPerFile);
+
+            for (let i = 0; i < totalFiles; i++) {
+                const start = i * rowsPerFile;
+                const end = start + rowsPerFile;
+                const chunk = csvData.slice(start, end);
+
+                const csv = Papa.unparse(chunk);
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `split_${i + 1}_${originalFileName}.csv`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+            }
+
+            alert(`Successfully created ${totalFiles} files! Check your Downloads folder.`);
+        }
+
+        function clearFile() {
+            csvData = [];
+            originalFileName = '';
+            document.getElementById('upload-section').classList.remove('hidden');
+            document.getElementById('splitter-section').classList.add('hidden');
+            document.getElementById('fileInput').value = '';
+        }
+    </script>
+</body>
+
+</html>

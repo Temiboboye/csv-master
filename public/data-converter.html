@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Data Converter - Convert CSV to JSON, XML, TSV Online Free | CSV Master</title>
+    <meta name="title" content="Data Converter - Convert CSV to JSON, XML, TSV Online Free | CSV Master">
+    <meta name="description"
+        content="Free online data converter. Convert CSV to JSON, XML, TSV, or JSON to CSV. Instant conversion with preview. No installation required.">
+    <meta name="keywords"
+        content="csv to json, csv to xml, json to csv, data converter, csv converter, file converter, tsv converter">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://csvmaster.com/data-converter.html">
+    <meta property="og:title" content="Data Converter - Convert CSV to JSON, XML, TSV Online Free">
+    <meta property="og:description"
+        content="Free online data converter. Convert between CSV, JSON, XML, and TSV formats instantly.">
+    <meta property="og:image" content="/logo.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://csvmaster.com/data-converter.html">
+    <meta property="twitter:title" content="Data Converter - Convert CSV to JSON, XML, TSV Online Free">
+    <meta property="twitter:description"
+        content="Free online data converter. Convert between CSV, JSON, XML, and TSV formats.">
+    <meta property="twitter:image" content="/logo.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/logo.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Enhanced Styles -->
+    <link rel="stylesheet" href="/styles.css">
+
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <a href="/" class="logo">
+                <img src="/logo.png" alt="CSV Master Logo">
+                <span class="logo-text">CSV Master</span>
+            </a>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/csv-viewer.html">CSV Viewer</a>
+                <a href="/column-extractor.html">Column Extractor</a>
+                <a href="/csv-splitter.html">CSV Splitter</a>
+                <a href="/data-converter.html">Data Converter</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h1>Data Converter</h1>
+            <p class="subtitle">Convert between CSV, JSON, XML, and TSV formats instantly</p>
+        </div>
+
+        <div id="app">
+            <div id="upload-section">
+                <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                    <h2>🔄 Upload File</h2>
+                    <p style="color: #a1a1aa; margin-top: 1rem;">Click to select or drag and drop your CSV or JSON file
+                    </p>
+                    <input type="file" id="fileInput" accept=".csv,.json" style="display: none;">
+                </div>
+            </div>
+
+            <div id="converter-section" class="hidden">
+                <div class="card">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3 id="fileName"></h3>
+                        <button class="btn btn-secondary" onclick="clearFile()">Clear File</button>
+                    </div>
+
+                    <div>
+                        <h4>Convert to:</h4>
+                        <div class="format-selector">
+                            <label>
+                                <input type="radio" name="outputFormat" value="json" checked>
+                                <span>JSON</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="outputFormat" value="xml">
+                                <span>XML</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="outputFormat" value="tsv">
+                                <span>TSV</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="outputFormat" value="csv">
+                                <span>CSV</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <h4>Preview:</h4>
+                        <div class="preview-area" id="preview">Select an output format to see preview...</div>
+                    </div>
+
+                    <div style="margin-top: 2rem; text-align: right;">
+                        <button class="btn" onclick="downloadConverted()">Download Converted File</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEO Content Section -->
+        <div class="content-section">
+            <h2>Free Online Data Converter - Convert CSV, JSON, XML, TSV</h2>
+            <p>
+                CSV Master's Data Converter is a powerful, free online tool that converts between popular data formats
+                including CSV, JSON, XML, and TSV. Whether you need to convert CSV to JSON for API integration, JSON to
+                CSV for spreadsheet analysis, or any other combination, our tool makes it simple and fast. All
+                processing happens securely in your browser.
+            </p>
+
+            <h3>What is Data Conversion?</h3>
+            <p>
+                Data conversion is the process of transforming data from one format to another while preserving the
+                information and structure. Different applications and systems use different data formats, so conversion
+                is essential for data exchange, integration, and compatibility. Our Data Converter handles the most
+                common formats used in data processing and web development.
+            </p>
+
+            <h3>Supported Formats</h3>
+            <table class="format-table">
+                <thead>
+                    <tr>
+                        <th>Format</th>
+                        <th>Description</th>
+                        <th>Common Uses</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>CSV</strong></td>
+                        <td>Comma-Separated Values</td>
+                        <td>Spreadsheets, databases, data analysis</td>
+                    </tr>
+                    <tr>
+                        <td><strong>JSON</strong></td>
+                        <td>JavaScript Object Notation</td>
+                        <td>APIs, web applications, configuration files</td>
+                    </tr>
+                    <tr>
+                        <td><strong>XML</strong></td>
+                        <td>Extensible Markup Language</td>
+                        <td>Data exchange, web services, configuration</td>
+                    </tr>
+                    <tr>
+                        <td><strong>TSV</strong></td>
+                        <td>Tab-Separated Values</td>
+                        <td>Text processing, data exchange, databases</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Key Features</h3>
+            <ul>
+                <li><strong>Multiple Format Support:</strong> Convert between CSV, JSON, XML, and TSV</li>
+                <li><strong>Instant Preview:</strong> See the converted output before downloading</li>
+                <li><strong>Bidirectional Conversion:</strong> Convert CSV to JSON or JSON to CSV</li>
+                <li><strong>Preserves Data Structure:</strong> Maintains data integrity during conversion</li>
+                <li><strong>No File Size Limits:</strong> Convert files of any size</li>
+                <li><strong>100% Secure:</strong> All processing happens in your browser</li>
+                <li><strong>Free Forever:</strong> No subscriptions or hidden fees</li>
+            </ul>
+
+            <h3>How to Convert Data</h3>
+            <p><strong>Step 1:</strong> Upload your CSV or JSON file</p>
+            <p><strong>Step 2:</strong> Select the output format (JSON, XML, TSV, or CSV)</p>
+            <p><strong>Step 3:</strong> Preview the converted data</p>
+            <p><strong>Step 4:</strong> Click "Download Converted File" to save</p>
+
+            <h3>Common Conversion Scenarios</h3>
+
+            <p><strong>CSV to JSON</strong></p>
+            <p>Convert CSV files to JSON format for use in web applications, APIs, or JavaScript programs. JSON is the
+                standard format for data exchange in modern web development.</p>
+            <ul>
+                <li>Prepare data for REST APIs</li>
+                <li>Use in JavaScript applications</li>
+                <li>Store configuration data</li>
+                <li>Feed data to web visualizations</li>
+            </ul>
+
+            <p><strong>JSON to CSV</strong></p>
+            <p>Convert JSON data to CSV format for analysis in spreadsheet applications like Excel or Google Sheets, or
+                for import into databases.</p>
+            <ul>
+                <li>Analyze API responses in Excel</li>
+                <li>Import JSON data into databases</li>
+                <li>Create reports from JSON logs</li>
+                <li>Share data with non-technical users</li>
+            </ul>
+
+            <p><strong>CSV to XML</strong></p>
+            <p>Convert CSV to XML for use in enterprise systems, web services, or applications that require XML format.
+            </p>
+            <ul>
+                <li>Integrate with SOAP web services</li>
+                <li>Feed data to XML-based systems</li>
+                <li>Create configuration files</li>
+                <li>Exchange data with legacy systems</li>
+            </ul>
+
+            <p><strong>CSV to TSV</strong></p>
+            <p>Convert CSV to TSV (Tab-Separated Values) when your data contains commas or for systems that prefer tab
+                delimiters.</p>
+            <ul>
+                <li>Avoid comma conflicts in data</li>
+                <li>Import into specific database systems</li>
+                <li>Use with text processing tools</li>
+                <li>Exchange data with Unix/Linux tools</li>
+            </ul>
+
+            <h3>When to Use Each Format</h3>
+
+            <p><strong>Use CSV when:</strong></p>
+            <ul>
+                <li>Working with spreadsheet applications (Excel, Google Sheets)</li>
+                <li>Importing data into databases</li>
+                <li>Sharing data with non-technical users</li>
+                <li>You need a simple, human-readable format</li>
+            </ul>
+
+            <p><strong>Use JSON when:</strong></p>
+            <ul>
+                <li>Building web applications or APIs</li>
+                <li>Working with JavaScript or Node.js</li>
+                <li>Storing configuration data</li>
+                <li>You need nested or hierarchical data structures</li>
+            </ul>
+
+            <p><strong>Use XML when:</strong></p>
+            <ul>
+                <li>Integrating with enterprise systems</li>
+                <li>Working with SOAP web services</li>
+                <li>You need schema validation</li>
+                <li>Exchanging data with legacy systems</li>
+            </ul>
+
+            <p><strong>Use TSV when:</strong></p>
+            <ul>
+                <li>Your data contains commas</li>
+                <li>Working with Unix/Linux command-line tools</li>
+                <li>Importing into specific database systems</li>
+                <li>You need a simple delimiter that won't conflict with data</li>
+            </ul>
+
+            <h3>Common Use Cases</h3>
+            <ul>
+                <li>Convert API responses (JSON) to spreadsheet format (CSV) for analysis</li>
+                <li>Transform spreadsheet data (CSV) to JSON for web application use</li>
+                <li>Convert CSV exports to XML for enterprise system integration</li>
+                <li>Change CSV to TSV to avoid comma conflicts in data</li>
+                <li>Prepare data for different database import formats</li>
+                <li>Convert configuration files between formats</li>
+                <li>Transform log files for different analysis tools</li>
+                <li>Adapt data exports for specific application requirements</li>
+                <li>Convert survey results for different reporting tools</li>
+                <li>Prepare data for visualization libraries</li>
+            </ul>
+
+            <h3>Privacy and Security</h3>
+            <p>
+                Your data privacy is our top priority. When you upload a file to the Data Converter, all processing
+                happens entirely in your web browser using JavaScript. No data is sent to our servers, stored in
+                databases, or shared with third parties. The converted file is created locally on your device and
+                downloaded directly to your Downloads folder. Once you close the browser tab, all data is immediately
+                cleared from memory.
+            </p>
+
+            <h3>Frequently Asked Questions</h3>
+            <p><strong>Q: What file formats can I convert?</strong></p>
+            <p>A: You can convert between CSV, JSON, XML, and TSV formats. Upload CSV or JSON files and convert to any
+                of the four supported formats.</p>
+
+            <p><strong>Q: Is there a file size limit?</strong></p>
+            <p>A: No! Data Converter can handle files of any size. All processing happens in your browser, so there are
+                no server-side limitations.</p>
+
+            <p><strong>Q: Will my data structure be preserved?</strong></p>
+            <p>A: Yes, the converter maintains data integrity and structure during conversion. However, note that some
+                formats (like JSON) support nested structures while others (like CSV) are flat, so complex nested data
+                may be flattened.</p>
+
+            <p><strong>Q: Can I convert XML or TSV to other formats?</strong></p>
+            <p>A: Currently, you can upload CSV or JSON files and convert them to JSON, XML, TSV, or CSV. We're working
+                on adding XML and TSV as input formats in a future update.</p>
+
+            <p><strong>Q: How is JSON structured from CSV?</strong></p>
+            <p>A: CSV data is converted to an array of JSON objects, where each row becomes an object and column headers
+                become property names.</p>
+
+            <p><strong>Q: Can I customize the output format?</strong></p>
+            <p>A: The converter uses standard formatting for each output type. JSON is formatted with 2-space
+                indentation for readability, XML includes proper tags and structure, and TSV/CSV use standard
+                delimiters.</p>
+
+            <h3>Related Tools</h3>
+            <p>Explore our other free CSV tools:</p>
+            <ul>
+                <li><a href="/csv-viewer.html" style="color: #6366f1;">CSV Viewer</a> - View and browse CSV files with
+                    paginated interface</li>
+                <li><a href="/column-extractor.html" style="color: #6366f1;">Column Extractor</a> - Extract specific
+                    columns from CSV files</li>
+                <li><a href="/csv-splitter.html" style="color: #6366f1;">CSV Splitter</a> - Split large CSV files into
+                    smaller chunks</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 CSV Master. All rights reserved. | <a href="/" style="color: #6366f1;">Home</a> | <a
+                href="/about.html" style="color: #6366f1;">About</a> | <a href="/contact.html"
+                style="color: #6366f1;">Contact</a></p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="/common.js"></script>
+    <script>
+        let data = [];
+        let inputFormat = '';
+        let originalFileName = '';
+
+        document.getElementById('fileInput').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            originalFileName = file.name.replace(/\.[^/.]+$/, '');
+            const extension = file.name.split('.').pop().toLowerCase();
+
+            if (extension === 'csv') {
+                inputFormat = 'csv';
+                Papa.parse(file, {
+                    header: true,
+                    skipEmptyLines: true,
+                    complete: function (results) {
+                        data = results.data;
+                        showConverter();
+                    }
+                });
+            } else if (extension === 'json') {
+                inputFormat = 'json';
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    try {
+                        data = JSON.parse(e.target.result);
+                        if (!Array.isArray(data)) {
+                            data = [data];
+                        }
+                        showConverter();
+                    } catch (error) {
+                        alert('Invalid JSON file');
+                    }
+                };
+                reader.readAsText(file);
+            }
+        });
+
+        function showConverter() {
+            document.getElementById('fileName').textContent = originalFileName;
+            document.getElementById('upload-section').classList.add('hidden');
+            document.getElementById('converter-section').classList.remove('hidden');
+            updatePreview();
+
+            document.querySelectorAll('input[name="outputFormat"]').forEach(radio => {
+                radio.addEventListener('change', updatePreview);
+            });
+        }
+
+        function updatePreview() {
+            const format = document.querySelector('input[name="outputFormat"]:checked').value;
+            const preview = document.getElementById('preview');
+
+            try {
+                let output = '';
+                switch (format) {
+                    case 'json':
+                        output = JSON.stringify(data, null, 2);
+                        break;
+                    case 'xml':
+                        output = convertToXML(data);
+                        break;
+                    case 'tsv':
+                        output = convertToTSV(data);
+                        break;
+                    case 'csv':
+                        output = Papa.unparse(data);
+                        break;
+                }
+                preview.textContent = output.substring(0, 2000) + (output.length > 2000 ? '\n...(truncated for preview)' : '');
+            } catch (error) {
+                preview.textContent = 'Error generating preview: ' + error.message;
+            }
+        }
+
+        function convertToXML(data) {
+            let xml = '<?xml version="1.0" encoding="UTF-8"?>\n<data>\n';
+            data.forEach(row => {
+                xml += '  <row>\n';
+                Object.keys(row).forEach(key => {
+                    xml += `    <${key}>${escapeXML(row[key])}</${key}>\n`;
+                });
+                xml += '  </row>\n';
+            });
+            xml += '</data>';
+            return xml;
+        }
+
+        function escapeXML(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&apos;');
+        }
+
+        function convertToTSV(data) {
+            const headers = Object.keys(data[0]);
+            const rows = data.map(row => headers.map(h => row[h] || '').join('\t'));
+            return [headers.join('\t'), ...rows].join('\n');
+        }
+
+        function downloadConverted() {
+            const format = document.querySelector('input[name="outputFormat"]:checked').value;
+            let content, mimeType, extension;
+
+            switch (format) {
+                case 'json':
+                    content = JSON.stringify(data, null, 2);
+                    mimeType = 'application/json';
+                    extension = 'json';
+                    break;
+                case 'xml':
+                    content = convertToXML(data);
+                    mimeType = 'application/xml';
+                    extension = 'xml';
+                    break;
+                case 'tsv':
+                    content = convertToTSV(data);
+                    mimeType = 'text/tab-separated-values';
+                    extension = 'tsv';
+                    break;
+                case 'csv':
+                    content = Papa.unparse(data);
+                    mimeType = 'text/csv';
+                    extension = 'csv';
+                    break;
+            }
+
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${originalFileName}.${extension}`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        function clearFile() {
+            data = [];
+            inputFormat = '';
+            originalFileName = '';
+            document.getElementById('upload-section').classList.remove('hidden');
+            document.getElementById('converter-section').classList.add('hidden');
+            document.getElementById('fileInput').value = '';
+        }
+    </script>
+</body>
+
+</html>

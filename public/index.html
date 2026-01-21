@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>CSV Master - Free Online CSV Tools | View, Edit, Split & Convert CSV Files</title>
+    <meta name="title" content="CSV Master - Free Online CSV Tools">
+    <meta name="description"
+        content="Free online CSV tools for viewing, extracting columns, splitting large files, and converting data. Fast, secure, and easy to use. No signup required.">
+    <meta name="keywords"
+        content="csv tools, csv viewer, csv editor, csv splitter, csv converter, online csv, free csv tools">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://csvmaster.com/">
+    <meta property="og:title" content="CSV Master - Free Online CSV Tools">
+    <meta property="og:description"
+        content="Free online CSV tools. View, extract, split, and convert CSV files instantly in your browser.">
+    <meta property="og:image" content="/logo.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://csvmaster.com/">
+    <meta property="twitter:title" content="CSV Master - Free Online CSV Tools">
+    <meta property="twitter:description" content="Free online CSV tools for all your data needs.">
+    <meta property="twitter:image" content="/logo.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/logo.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/styles.css">
+
+    <style>
+        /* Homepage specific styles */
+        .hero-home {
+            text-align: center;
+            padding: 4rem 2rem 3rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-home h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            line-height: 1.1;
+        }
+
+        .hero-home .highlight {
+            color: var(--primary);
+        }
+
+        .hero-home p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn-large {
+            padding: 1rem 2rem;
+            font-size: 1.125rem;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .tool-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 1rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .tool-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .tool-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .tool-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .features-section {
+            background: var(--bg-secondary);
+            padding: 4rem 2rem;
+            margin: 4rem 0;
+            border-radius: 1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 2rem auto 0;
+        }
+
+        .feature-item {
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .feature-item h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .feature-item p {
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .stats-section {
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 2rem auto;
+        }
+
+        .stat-item {
+            padding: 1.5rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <a href="/" class="logo">
+                <img src="/logo.png" alt="CSV Master Logo">
+                <span class="logo-text">CSV Master</span>
+            </a>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/csv-viewer.html">CSV Viewer</a>
+                <a href="/column-extractor.html">Column Extractor</a>
+                <a href="/csv-splitter.html">CSV Splitter</a>
+                <a href="/data-converter.html">Data Converter</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero-home">
+            <h1>The Swiss Army Knife for <span class="highlight">CSV Files</span></h1>
+            <p>Free online tools to view, extract, split, and convert CSV files. Fast, secure, and incredibly easy to
+                use. All processing happens in your browser—no uploads, no signup required.</p>
+            <div class="cta-buttons">
+                <a href="/csv-viewer.html" class="btn btn-large">Get Started Free</a>
+                <a href="#tools" class="btn btn-secondary btn-large">Explore Tools</a>
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">4</span>
+                    <span class="stat-label">Powerful Tools</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Free Forever</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">0</span>
+                    <span class="stat-label">Data Uploaded</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tools Grid -->
+        <div id="tools">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 3rem; color: var(--text-primary);">Our
+                Tools</h2>
+            <div class="tools-grid">
+                <a href="/csv-viewer.html" class="tool-card">
+                    <span class="tool-icon">👁️</span>
+                    <h3>CSV Viewer</h3>
+                    <p>View and browse CSV files with a clean, paginated interface. Perfect for quickly checking your
+                        data without opening Excel.</p>
+                </a>
+
+                <a href="/column-extractor.html" class="tool-card">
+                    <span class="tool-icon">📋</span>
+                    <h3>Column Extractor</h3>
+                    <p>Extract specific columns from CSV files. Select the columns you need and download as CSV or TXT
+                        format.</p>
+                </a>
+
+                <a href="/csv-splitter.html" class="tool-card">
+                    <span class="tool-icon">✂️</span>
+                    <h3>CSV Splitter</h3>
+                    <p>Split large CSV files into smaller chunks. Perfect for email attachments or database import
+                        limits.</p>
+                </a>
+
+                <a href="/data-converter.html" class="tool-card">
+                    <span class="tool-icon">🔄</span>
+                    <h3>Data Converter</h3>
+                    <p>Convert CSV to JSON, XML, TSV and vice versa. Preview your data before downloading in any format.
+                    </p>
+                </a>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features-section">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem; color: var(--text-primary);">Why
+                Choose CSV Master?</h2>
+            <p style="text-align: center; color: var(--text-secondary); max-width: 600px; margin: 0 auto 2rem;">Built
+                with privacy and simplicity in mind. No complicated software, no data uploads, no hidden fees.</p>
+
+            <div class="features-grid">
+                <div class="feature-item">
+                    <span class="feature-icon">🔒</span>
+                    <h4>100% Private</h4>
+                    <p>All processing happens in your browser. Your data never leaves your device.</p>
+                </div>
+
+                <div class="feature-item">
+                    <span class="feature-icon">⚡</span>
+                    <h4>Lightning Fast</h4>
+                    <p>No server uploads means instant processing. Handle files of any size.</p>
+                </div>
+
+                <div class="feature-item">
+                    <span class="feature-icon">🎯</span>
+                    <h4>Simple to Use</h4>
+                    <p>Clean interface, no learning curve. Upload, process, download. That's it.</p>
+                </div>
+
+                <div class="feature-item">
+                    <span class="feature-icon">💰</span>
+                    <h4>Completely Free</h4>
+                    <p>No subscriptions, no hidden costs. All tools are free forever.</p>
+                </div>
+
+                <div class="feature-item">
+                    <span class="feature-icon">📱</span>
+                    <h4>Works Everywhere</h4>
+                    <p>Desktop, tablet, or mobile. Works on any device with a browser.</p>
+                </div>
+
+                <div class="feature-item">
+                    <span class="feature-icon">🚀</span>
+                    <h4>No Signup Required</h4>
+                    <p>Start using immediately. No account creation, no email required.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div
+            style="text-align: center; padding: 4rem 2rem; background: var(--primary-light); border-radius: 1rem; margin: 4rem 0;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--text-primary);">Ready to Get Started?</h2>
+            <p
+                style="font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Choose a tool and start processing your CSV files in seconds. No signup, no hassle.</p>
+            <a href="/csv-viewer.html" class="btn btn-large">Start Using CSV Master</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 CSV Master. All rights reserved. | <a href="/">Home</a> | <a href="/about.html">About</a> | <a
+                href="/contact.html">Contact</a></p>
+    </footer>
+
+    <script src="/common.js"></script>
+</body>
+
+</html>

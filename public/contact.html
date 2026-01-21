@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Contact Us - CSV Master | Get in Touch</title>
+    <meta name="title" content="Contact CSV Master">
+    <meta name="description"
+        content="Get in touch with CSV Master. We'd love to hear your feedback, suggestions, or answer any questions about our free CSV tools.">
+    <meta name="keywords" content="contact csv master, support, feedback, csv tools help">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://csvmaster.com/contact.html">
+    <meta property="og:title" content="Contact CSV Master">
+    <meta property="og:description" content="Get in touch with the CSV Master team.">
+    <meta property="og:image" content="/logo.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://csvmaster.com/contact.html">
+    <meta property="twitter:title" content="Contact CSV Master">
+    <meta property="twitter:description" content="Get in touch with the CSV Master team.">
+    <meta property="twitter:image" content="/logo.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/logo.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/styles.css">
+
+    <style>
+        .contact-hero {
+            text-align: center;
+            padding: 3rem 2rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-hero h1 {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .contact-hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .contact-content {
+            max-width: 1000px;
+            margin: 3rem auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .contact-card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .contact-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .contact-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .contact-form h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--bg-main);
+            border: 1px solid var(--border-medium);
+            border-radius: 0.5rem;
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .form-note {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        .faq-section {
+            max-width: 800px;
+            margin: 4rem auto;
+        }
+
+        .faq-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--text-primary);
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .faq-item h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .faq-item p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <a href="/" class="logo">
+                <img src="/logo.png" alt="CSV Master Logo">
+                <span class="logo-text">CSV Master</span>
+            </a>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/csv-viewer.html">CSV Viewer</a>
+                <a href="/column-extractor.html">Column Extractor</a>
+                <a href="/csv-splitter.html">CSV Splitter</a>
+                <a href="/data-converter.html">Data Converter</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="contact-hero">
+            <h1>Get in Touch</h1>
+            <p>Have questions, feedback, or suggestions? We'd love to hear from you!</p>
+        </div>
+
+        <!-- Contact Content -->
+        <div class="contact-content">
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <div class="contact-card">
+                    <span class="contact-card-icon">📧</span>
+                    <h3>Email Us</h3>
+                    <p>For general inquiries, support, or feedback:</p>
+                    <a href="mailto:hello@csvmaster.com">hello@csvmaster.com</a>
+                </div>
+
+                <div class="contact-card">
+                    <span class="contact-card-icon">💬</span>
+                    <h3>Feedback & Suggestions</h3>
+                    <p>We're always looking to improve! Share your ideas for new features or enhancements.</p>
+                    <a href="mailto:feedback@csvmaster.com">feedback@csvmaster.com</a>
+                </div>
+
+                <div class="contact-card">
+                    <span class="contact-card-icon">🐛</span>
+                    <h3>Report a Bug</h3>
+                    <p>Found an issue? Let us know so we can fix it quickly.</p>
+                    <a href="mailto:support@csvmaster.com">support@csvmaster.com</a>
+                </div>
+
+                <div class="contact-card">
+                    <span class="contact-card-icon">⏱️</span>
+                    <h3>Response Time</h3>
+                    <p>We typically respond within 24-48 hours during business days.</p>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form">
+                <h2>Send us a Message</h2>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="Your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required placeholder="your@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Select a subject</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="feedback">Feedback</option>
+                            <option value="feature">Feature Request</option>
+                            <option value="bug">Bug Report</option>
+                            <option value="support">Technical Support</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" required
+                            placeholder="Tell us what's on your mind..."></textarea>
+                    </div>
+
+                    <p class="form-note">* Required fields</p>
+
+                    <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Send Message</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq-item">
+                <h3>Is CSV Master really free?</h3>
+                <p>Yes! All our tools are completely free to use with no hidden costs, premium tiers, or usage limits.
+                    We believe everyone should have access to powerful CSV tools.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Is my data safe?</h3>
+                <p>Absolutely. All processing happens entirely in your browser. We never upload, store, or see your
+                    data. Your files never leave your device.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Do I need to create an account?</h3>
+                <p>No! You can use all our tools immediately without creating an account or providing any personal
+                    information.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>What file size limits do you have?</h3>
+                <p>There are no file size limits! Since all processing happens in your browser, you can work with files
+                    of any size (limited only by your device's memory).</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Can I use CSV Master for commercial purposes?</h3>
+                <p>Yes! CSV Master is free for both personal and commercial use. No attribution required.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>How can I support CSV Master?</h3>
+                <p>The best way to support us is to share CSV Master with others who might find it useful. Word of mouth
+                    helps us reach more people!</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Will you add more tools in the future?</h3>
+                <p>Yes! We're constantly working on new features and tools based on user feedback. If you have
+                    suggestions, please let us know!</p>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div
+            style="text-align: center; padding: 3rem 2rem; background: var(--primary-light); border-radius: 1rem; margin: 3rem 0;">
+            <h2 style="font-size: 2rem; margin-bottom: 1rem;">Ready to Process Your CSV Files?</h2>
+            <p
+                style="color: var(--text-secondary); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Try our free tools and see how easy CSV processing can be.
+            </p>
+            <a href="/" class="btn btn-large">Get Started Now</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 CSV Master. All rights reserved. | <a href="/">Home</a> | <a href="/about.html">About</a> | <a
+                href="/contact.html">Contact</a></p>
+    </footer>
+
+    <script src="/common.js"></script>
+    <script>
+        // Handle form submission
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value
+            };
+
+            // Create mailto link
+            const mailtoLink = `mailto:hello@csvmaster.com?subject=${encodeURIComponent(formData.subject + ' - ' + formData.name)}&body=${encodeURIComponent('From: ' + formData.name + ' (' + formData.email + ')\n\n' + formData.message)}`;
+
+            // Open email client
+            window.location.href = mailtoLink;
+
+            // Show success message
+            showMessage('success', 'Email Client Opened', 'Your default email client should open with your message. If it doesn\'t, please email us directly at hello@csvmaster.com');
+
+            // Reset form
+            this.reset();
+        });
+    </script>
+</body>
+
+</html>

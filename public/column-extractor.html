@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Column Extractor - Extract CSV Columns Online Free | CSV Master</title>
+    <meta name="title" content="Column Extractor - Extract CSV Columns Online Free | CSV Master">
+    <meta name="description"
+        content="Extract specific columns from CSV files and download as CSV or TXT. Select columns, preview data, and download instantly. Free online tool.">
+    <meta name="keywords"
+        content="extract csv columns, csv column selector, remove csv columns, csv data extraction, select csv columns">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://csvmaster.com/column-extractor.html">
+    <meta property="og:title" content="Column Extractor - Extract CSV Columns Online Free">
+    <meta property="og:description"
+        content="Extract specific columns from CSV files. Free online tool with preview and multiple format support.">
+    <meta property="og:image" content="/logo.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://csvmaster.com/column-extractor.html">
+    <meta property="twitter:title" content="Column Extractor - Extract CSV Columns Online Free">
+    <meta property="twitter:description" content="Extract specific columns from CSV files. Free online tool.">
+    <meta property="twitter:image" content="/logo.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/logo.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Enhanced Styles -->
+    <link rel="stylesheet" href="/styles.css">
+
+
+
+<body>
+    <header>
+        <div class="header-content">
+            <a href="/" class="logo">
+                <img src="/logo.png" alt="CSV Master Logo">
+                <span class="logo-text">CSV Master</span>
+            </a>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/csv-viewer.html">CSV Viewer</a>
+                <a href="/column-extractor.html">Column Extractor</a>
+                <a href="/csv-splitter.html">CSV Splitter</a>
+                <a href="/data-converter.html">Data Converter</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h1>Column Extractor</h1>
+            <p class="subtitle">Extract specific columns from CSV files and download as CSV or TXT</p>
+        </div>
+
+        <div id="app">
+            <div id="upload-section">
+                <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                    <h2>📋 Upload CSV File</h2>
+                    <p style="color: #a1a1aa; margin-top: 1rem;">Click to select or drag and drop your CSV file</p>
+                    <input type="file" id="fileInput" accept=".csv" style="display: none;">
+                </div>
+            </div>
+
+            <div id="extractor-section" class="hidden">
+                <div class="card">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3 id="fileName"></h3>
+                        <button class="btn btn-secondary" onclick="clearFile()">Clear File</button>
+                    </div>
+
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3>Select Columns to Extract</h3>
+                        <button class="btn btn-secondary" onclick="toggleAll()">Select All</button>
+                    </div>
+
+                    <div class="columns-grid" id="columnsGrid"></div>
+
+                    <div style="margin-top: 2rem;">
+                        <h4>Download Format</h4>
+                        <div class="format-selector">
+                            <label>
+                                <input type="radio" name="format" value="csv" checked>
+                                <span>CSV (Comma-separated)</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="format" value="txt">
+                                <span>TXT (Tab-separated)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <label for="filename">Filename:</label>
+                        <input type="text" id="filename" value="extracted_data">
+                    </div>
+
+                    <div style="margin-top: 2rem; text-align: right;">
+                        <button class="btn" onclick="downloadExtracted()">Download Extracted Columns</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEO Content Section -->
+        <div class="content-section">
+            <h2>Extract CSV Columns Online - Free Column Extractor Tool</h2>
+            <p>
+                CSV Master's Column Extractor is a powerful, free online tool that allows you to select and extract
+                specific columns from CSV files. Instead of downloading entire datasets, choose only the columns you
+                need and create a new file with just that data. Download as CSV or TXT format with a single click.
+            </p>
+
+            <h3>What is Column Extraction?</h3>
+            <p>
+                Column extraction is the process of selecting specific columns (fields) from a CSV file and creating a
+                new file containing only those selected columns. This is useful for data cleaning, privacy compliance,
+                creating focused reports, or preparing data for specific applications. Our tool makes this process
+                simple and fast, requiring no technical knowledge or software installation.
+            </p>
+
+            <h3>Why Extract Columns from CSV Files?</h3>
+            <p>
+                There are many reasons you might want to extract specific columns from a CSV file:
+            </p>
+            <ul>
+                <li><strong>Reduce File Size:</strong> Remove unnecessary columns to create smaller, more manageable
+                    files</li>
+                <li><strong>Privacy Compliance:</strong> Remove sensitive data columns (like SSN, passwords, or personal
+                    information) before sharing</li>
+                <li><strong>Focus on Relevant Data:</strong> Create reports or datasets with only the information you
+                    need</li>
+                <li><strong>Prepare for Import:</strong> Select only the columns required by your target system or
+                    application</li>
+                <li><strong>Data Analysis:</strong> Extract specific metrics or fields for focused analysis</li>
+                <li><strong>Create Mailing Lists:</strong> Extract just names and email addresses from customer
+                    databases</li>
+            </ul>
+
+            <h3>Key Features</h3>
+            <ul>
+                <li><strong>Visual Column Selection:</strong> Click on column cards to select or deselect - selected
+                    columns are highlighted in purple</li>
+                <li><strong>Select All/Deselect All:</strong> Quickly select all columns then deselect the ones you
+                    don't want</li>
+                <li><strong>Multiple Format Support:</strong> Download as CSV (comma-separated) or TXT (tab-separated)
+                    format</li>
+                <li><strong>Custom Filenames:</strong> Name your extracted file whatever you want for better
+                    organization</li>
+                <li><strong>Instant Processing:</strong> Extract columns in seconds, no matter how large your file</li>
+                <li><strong>100% Secure:</strong> All processing happens in your browser - your data never leaves your
+                    device</li>
+            </ul>
+
+            <h3>How to Extract Columns</h3>
+            <p><strong>Step 1:</strong> Upload your CSV file by clicking the upload area or dragging and dropping</p>
+            <p><strong>Step 2:</strong> All columns from your CSV are displayed as cards - click to select the ones you
+                want</p>
+            <p><strong>Step 3:</strong> Choose your download format (CSV or TXT)</p>
+            <p><strong>Step 4:</strong> Enter a custom filename (optional)</p>
+            <p><strong>Step 5:</strong> Click "Download Extracted Columns" to save your new file</p>
+
+            <h3>CSV vs TXT Format - Which Should You Choose?</h3>
+            <p><strong>CSV Format (Comma-Separated Values):</strong></p>
+            <ul>
+                <li>Standard format for spreadsheet applications</li>
+                <li>Compatible with Microsoft Excel, Google Sheets, and most data tools</li>
+                <li>Values separated by commas</li>
+                <li>Best for importing into spreadsheet applications</li>
+            </ul>
+
+            <p><strong>TXT Format (Tab-Separated Values):</strong></p>
+            <ul>
+                <li>Plain text format with values separated by tabs</li>
+                <li>Universal compatibility with any text editor</li>
+                <li>Ideal for simple data exchange</li>
+                <li>Easy to parse programmatically</li>
+                <li>Best for text processing or when commas appear in your data</li>
+            </ul>
+
+            <h3>Common Use Cases</h3>
+            <ul>
+                <li>Extract email addresses and names from customer databases for marketing campaigns</li>
+                <li>Remove sensitive columns (SSN, passwords, credit card numbers) before sharing data</li>
+                <li>Create focused reports with only relevant metrics and KPIs</li>
+                <li>Prepare data for import into systems that only accept specific columns</li>
+                <li>Extract product names and prices from large product catalogs</li>
+                <li>Get contact information (name, email, phone) from comprehensive databases</li>
+                <li>Create simplified datasets for presentations or reports</li>
+                <li>Extract transaction IDs and amounts from financial data</li>
+                <li>Select specific fields for data analysis in statistical software</li>
+                <li>Remove duplicate or unnecessary columns to reduce file size</li>
+            </ul>
+
+            <h3>Privacy and Security</h3>
+            <p>
+                Your data privacy is our top priority. When you upload a CSV file to the Column Extractor, all
+                processing happens entirely in your web browser using JavaScript. No data is sent to our servers, stored
+                in databases, or shared with third parties. The extracted file is created locally on your device and
+                downloaded directly to your Downloads folder. Once you close the browser tab, all data is immediately
+                cleared from memory.
+            </p>
+
+            <h3>Tips for Best Results</h3>
+            <ul>
+                <li>Use "Select All" then deselect unwanted columns for faster selection when you need most columns</li>
+                <li>Choose descriptive filenames that indicate what columns are included (e.g., "customer_emails_only")
+                </li>
+                <li>Use CSV format when importing into spreadsheet applications</li>
+                <li>Use TXT format when your data contains commas or for simple text processing</li>
+                <li>Keep your original file as a backup before extracting columns</li>
+            </ul>
+
+            <h3>Frequently Asked Questions</h3>
+            <p><strong>Q: Can I extract multiple columns at once?</strong></p>
+            <p>A: Yes! You can select as many columns as you need. Use the "Select All" button to quickly select all
+                columns, then deselect the ones you don't want.</p>
+
+            <p><strong>Q: What happens to the original file?</strong></p>
+            <p>A: Your original file remains unchanged. Column Extractor creates a new file with only your selected
+                columns, leaving the original intact on your device.</p>
+
+            <p><strong>Q: Is there a limit on file size?</strong></p>
+            <p>A: No file size limits! Column Extractor can handle CSV files of any size, processing everything locally
+                in your browser for maximum speed and privacy.</p>
+
+            <p><strong>Q: Can I reorder columns?</strong></p>
+            <p>A: Currently, columns are extracted in their original order from the CSV file. We're working on adding
+                column reordering in a future update.</p>
+
+            <p><strong>Q: Which format should I choose?</strong></p>
+            <p>A: Choose CSV if you're importing into spreadsheet applications like Excel or Google Sheets. Choose TXT
+                for simple text processing, if you need tab-separated values, or if your data contains commas.</p>
+
+            <p><strong>Q: Can I extract columns from Excel files?</strong></p>
+            <p>A: This tool works with CSV files only. If you have an Excel file (.xlsx or .xls), you'll need to save it
+                as CSV first using Excel's "Save As" feature.</p>
+
+            <h3>Related Tools</h3>
+            <p>Explore our other free CSV tools:</p>
+            <ul>
+                <li><a href="/csv-viewer.html" style="color: #6366f1;">CSV Viewer</a> - View and browse CSV files with
+                    paginated interface</li>
+                <li><a href="/csv-splitter.html" style="color: #6366f1;">CSV Splitter</a> - Split large CSV files into
+                    smaller chunks</li>
+                <li><a href="/data-converter.html" style="color: #6366f1;">Data Converter</a> - Convert CSV to JSON,
+                    XML, and other formats</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 CSV Master. All rights reserved. | <a href="/" style="color: #6366f1;">Home</a> | <a
+                href="/about.html" style="color: #6366f1;">About</a> | <a href="/contact.html"
+                style="color: #6366f1;">Contact</a></p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="/common.js"></script>
+    <script>
+        let csvData = [];
+        let columns = [];
+        let selectedColumns = new Set();
+
+        document.getElementById('fileInput').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            Papa.parse(file, {
+                header: true,
+                skipEmptyLines: true,
+                complete: function (results) {
+                    csvData = results.data;
+                    columns = Object.keys(csvData[0] || {});
+                    selectedColumns = new Set(columns);
+
+                    document.getElementById('fileName').textContent = file.name;
+                    document.getElementById('upload-section').classList.add('hidden');
+                    document.getElementById('extractor-section').classList.remove('hidden');
+
+                    renderColumns();
+                }
+            });
+        });
+
+        function renderColumns() {
+            const grid = document.getElementById('columnsGrid');
+            grid.innerHTML = '';
+
+            columns.forEach(col => {
+                const card = document.createElement('div');
+                card.className = 'column-card' + (selectedColumns.has(col) ? ' selected' : '');
+                card.textContent = col;
+                card.onclick = () => toggleColumn(col);
+                grid.appendChild(card);
+            });
+        }
+
+        function toggleColumn(col) {
+            if (selectedColumns.has(col)) {
+                selectedColumns.delete(col);
+            } else {
+                selectedColumns.add(col);
+            }
+            renderColumns();
+        }
+
+        function toggleAll() {
+            if (selectedColumns.size === columns.length) {
+                selectedColumns.clear();
+            } else {
+                selectedColumns = new Set(columns);
+            }
+            renderColumns();
+        }
+
+        function downloadExtracted() {
+            if (selectedColumns.size === 0) {
+                showMessage('warning', 'No Columns Selected', 'Please select at least one column to extract.');
+                return;
+            }
+
+            showProgress('Preparing download...');
+
+            try {
+                const format = document.querySelector('input[name="format"]:checked').value;
+                const filename = document.getElementById('filename').value || 'extracted_data';
+
+                const selectedCols = Array.from(selectedColumns);
+                const extractedData = csvData.map(row => {
+                    const newRow = {};
+                    selectedCols.forEach(col => {
+                        newRow[col] = row[col] || '';
+                    });
+                    return newRow;
+                });
+
+                let content, mimeType, extension;
+
+                if (format === 'csv') {
+                    content = Papa.unparse(extractedData);
+                    mimeType = 'text/csv;charset=utf-8;';
+                    extension = 'csv';
+                } else {
+                    const header = selectedCols.join('\t');
+                    const rows = extractedData.map(row =>
+                        selectedCols.map(col => row[col] || '').join('\t')
+                    );
+                    content = [header, ...rows].join('\n');
+                    mimeType = 'text/plain;charset=utf-8;';
+                    extension = 'txt';
+                }
+
+                // Add UTF-8 BOM for better Excel compatibility
+                const BOM = '\uFEFF';
+                const fullContent = BOM + content;
+
+                // Use data URI instead of blob for better Safari compatibility
+                let downloadUrl;
+                let useDataUri = false;
+
+                // Detect Safari
+                const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+
+                if (isSafari || content.length < 1000000) { // Use data URI for Safari or small files
+                    // Data URI method - works better in Safari
+                    const encodedContent = encodeURIComponent(fullContent);
+                    downloadUrl = `data:${mimeType},${encodedContent}`;
+                    useDataUri = true;
+                } else {
+                    // Blob method for larger files in other browsers
+                    const blob = new Blob([fullContent], { type: mimeType });
+                    downloadUrl = URL.createObjectURL(blob);
+                }
+
+                const link = document.createElement('a');
+                link.href = downloadUrl;
+                link.download = `${filename}.${extension}`;
+                link.style.display = 'none';
+
+                document.body.appendChild(link);
+                link.click();
+
+                // Clean up
+                setTimeout(() => {
+                    document.body.removeChild(link);
+                    if (!useDataUri) {
+                        URL.revokeObjectURL(downloadUrl);
+                    }
+                }, 100);
+
+                hideProgress();
+
+                // Enhanced success message with location info
+                const downloadPath = navigator.platform.includes('Mac') ?
+                    '~/Downloads/' :
+                    (navigator.platform.includes('Win') ? 'C:\\Users\\[username]\\Downloads\\' : '~/Downloads/');
+
+                const tips = [
+                    `File saved to your Downloads folder: ${downloadPath}${filename}.${extension}`,
+                    'Press Cmd+Option+L (Mac) or Ctrl+J (Windows) to open Downloads folder',
+                    'Or click the download icon in your browser to see the file'
+                ];
+
+                showMessage('success', 'Download Complete! 📁',
+                    `Successfully extracted ${selectedCols.length} column(s) with ${extractedData.length} row(s).`,
+                    tips);
+            } catch (error) {
+                hideProgress();
+                showMessage('error', 'Download Failed', error.message, ['Please try again', 'Make sure you have selected valid columns']);
+            }
+        }
+
+        function clearFile() {
+            csvData = [];
+            columns = [];
+            selectedColumns.clear();
+            document.getElementById('upload-section').classList.remove('hidden');
+            document.getElementById('extractor-section').classList.add('hidden');
+            document.getElementById('fileInput').value = '';
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Column Extractor Test</title>
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+        .debug-info {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0.5rem;
+        }
+
+        .debug-info h3 {
+            margin-top: 0;
+            color: #856404;
+        }
+
+        .debug-info pre {
+            background: #fff;
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <a href="/" class="logo">
+                <img src="/logo.png" alt="CSV Master Logo">
+                <span class="logo-text">CSV Master</span>
+            </a>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/column-extractor.html">Back to Column Extractor</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h1>Column Extractor - Debug Mode</h1>
+            <p>This page will help us identify what's not working</p>
+        </div>
+
+        <div class="card">
+            <h2>Step 1: Upload CSV File</h2>
+            <div class="upload-area" onclick="document.getElementById('testFile').click()">
+                <h3>📋 Click to Upload CSV</h3>
+                <input type="file" id="testFile" accept=".csv" style="display: none;">
+            </div>
+        </div>
+
+        <div id="debugInfo" class="debug-info hidden">
+            <h3>Debug Information:</h3>
+            <div id="debugContent"></div>
+        </div>
+
+        <div id="columnsSection" class="card hidden">
+            <h2>Step 2: Columns Found</h2>
+            <div class="columns-grid" id="columnsGrid"></div>
+
+            <div style="margin-top: 2rem;">
+                <h3>Selected Columns:</h3>
+                <div id="selectedInfo"></div>
+            </div>
+
+            <div style="margin-top: 2rem;">
+                <button class="btn" onclick="testDownload()">Test Download</button>
+            </div>
+        </div>
+
+        <div id="downloadTest" class="card hidden">
+            <h2>Step 3: Download Test</h2>
+            <div id="downloadInfo"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 CSV Master. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="/common.js"></script>
+    <script>
+        let csvData = [];
+        let columns = [];
+        let selectedColumns = new Set();
+
+        // Debug logging
+        function log(message, data = null) {
+            console.log(message, data);
+            const debugContent = document.getElementById('debugContent');
+            const entry = document.createElement('div');
+            entry.innerHTML = `<strong>${new Date().toLocaleTimeString()}:</strong> ${message}`;
+            if (data) {
+                entry.innerHTML += `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+            }
+            debugContent.appendChild(entry);
+            document.getElementById('debugInfo').classList.remove('hidden');
+        }
+
+        // File upload handler
+        document.getElementById('testFile').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (!file) {
+                log('No file selected');
+                return;
+            }
+
+            log('File selected', {
+                name: file.name,
+                size: file.size,
+                type: file.type
+            });
+
+            showProgress('Parsing CSV file...');
+
+            Papa.parse(file, {
+                header: true,
+                skipEmptyLines: true,
+                complete: function (results) {
+                    hideProgress();
+
+                    log('Parse complete', {
+                        rows: results.data.length,
+                        errors: results.errors.length
+                    });
+
+                    if (results.errors.length > 0) {
+                        log('Parse errors', results.errors);
+                    }
+
+                    csvData = results.data;
+
+                    if (csvData.length === 0) {
+                        showMessage('error', 'Empty File', 'The CSV file appears to be empty');
+                        return;
+                    }
+
+                    columns = Object.keys(csvData[0] || {});
+                    log('Columns found', columns);
+
+                    if (columns.length === 0) {
+                        showMessage('error', 'No Columns', 'Could not find any columns in the CSV file');
+                        return;
+                    }
+
+                    selectedColumns = new Set(columns);
+                    renderColumns();
+
+                    document.getElementById('columnsSection').classList.remove('hidden');
+                    showMessage('success', 'File Loaded', `Found ${columns.length} columns and ${csvData.length} rows`);
+                },
+                error: function (error) {
+                    hideProgress();
+                    log('Parse error', error);
+                    showMessage('error', 'Parse Failed', error.message);
+                }
+            });
+        });
+
+        function renderColumns() {
+            const grid = document.getElementById('columnsGrid');
+            grid.innerHTML = '';
+
+            log('Rendering columns', {
+                total: columns.length,
+                selected: selectedColumns.size
+            });
+
+            columns.forEach(col => {
+                const card = document.createElement('div');
+                card.className = 'column-card' + (selectedColumns.has(col) ? ' selected' : '');
+                card.textContent = col;
+                card.onclick = () => toggleColumn(col);
+                grid.appendChild(card);
+            });
+
+            updateSelectedInfo();
+        }
+
+        function toggleColumn(col) {
+            if (selectedColumns.has(col)) {
+                selectedColumns.delete(col);
+                log(`Deselected column: ${col}`);
+            } else {
+                selectedColumns.add(col);
+                log(`Selected column: ${col}`);
+            }
+            renderColumns();
+        }
+
+        function updateSelectedInfo() {
+            const info = document.getElementById('selectedInfo');
+            info.innerHTML = `<p>Selected: ${selectedColumns.size} of ${columns.length} columns</p>`;
+            info.innerHTML += `<p>Columns: ${Array.from(selectedColumns).join(', ')}</p>`;
+        }
+
+        function testDownload() {
+            log('Starting download test');
+
+            if (selectedColumns.size === 0) {
+                showMessage('warning', 'No Columns', 'Please select at least one column');
+                return;
+            }
+
+            showProgress('Preparing download...');
+
+            try {
+                const selectedCols = Array.from(selectedColumns);
+                const extractedData = csvData.map(row => {
+                    const newRow = {};
+                    selectedCols.forEach(col => {
+                        newRow[col] = row[col] || '';
+                    });
+                    return newRow;
+                });
+
+                log('Data extracted', {
+                    columns: selectedCols.length,
+                    rows: extractedData.length,
+                    sample: extractedData[0]
+                });
+
+                const content = Papa.unparse(extractedData);
+                log('CSV generated', {
+                    length: content.length,
+                    preview: content.substring(0, 200)
+                });
+
+                const BOM = '\uFEFF';
+                const blob = new Blob([BOM + content], { type: 'text/csv;charset=utf-8;' });
+                log('Blob created', {
+                    size: blob.size,
+                    type: blob.type
+                });
+
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'test_extract.csv';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+
+                hideProgress();
+                log('Download triggered successfully');
+
+                document.getElementById('downloadTest').classList.remove('hidden');
+                document.getElementById('downloadInfo').innerHTML = `
+                    <p>✅ Download triggered!</p>
+                    <p>📁 File: test_extract.csv</p>
+                    <p>📊 Size: ${blob.size} bytes</p>
+                    <p>📋 Columns: ${selectedCols.length}</p>
+                    <p>📄 Rows: ${extractedData.length}</p>
+                    <p><strong>Check your Downloads folder!</strong></p>
+                `;
+
+                showMessage('success', 'Download Complete', 'Check your Downloads folder for test_extract.csv');
+            } catch (error) {
+                hideProgress();
+                log('Download error', error);
+                showMessage('error', 'Download Failed', error.message);
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>CSV Viewer - View CSV Files Online Free | CSV Master</title>
+    <meta name="title" content="CSV Viewer - View CSV Files Online Free | CSV Master">
+    <meta name="description"
+        content="Free online CSV viewer with paginated table interface. View and browse CSV files instantly in your browser. No upload to servers, completely secure.">
+    <meta name="keywords"
+        content="csv viewer, view csv online, csv file viewer, online csv reader, csv browser, free csv viewer">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://csvmaster.com/csv-viewer.html">
+    <meta property="og:title" content="CSV Viewer - View CSV Files Online Free">
+    <meta property="og:description"
+        content="Free online CSV viewer. View and browse CSV files instantly in your browser.">
+    <meta property="og:image" content="/logo.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://csvmaster.com/csv-viewer.html">
+    <meta property="twitter:title" content="CSV Viewer - View CSV Files Online Free">
+    <meta property="twitter:description"
+        content="Free online CSV viewer. View and browse CSV files instantly in your browser.">
+    <meta property="twitter:image" content="/logo.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/logo.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Enhanced Styles -->
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <a href="/" class="logo">
+                <img src="/logo.png" alt="CSV Master Logo">
+                <span class="logo-text">CSV Master</span>
+            </a>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/csv-viewer.html">CSV Viewer</a>
+                <a href="/column-extractor.html">Column Extractor</a>
+                <a href="/csv-splitter.html">CSV Splitter</a>
+                <a href="/data-converter.html">Data Converter</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h1>CSV Viewer</h1>
+            <p class="subtitle">View and browse CSV files with an intuitive, paginated interface</p>
+        </div>
+
+        <div id="app">
+            <div id="upload-section">
+                <div id="upload-area" class="upload-area" onclick="document.getElementById('fileInput').click()">
+                    <div class="upload-icon">📁</div>
+                    <h2>Upload CSV File</h2>
+                    <p style="color: var(--text-muted); margin-top: 1rem;">
+                        Click to select or <strong>drag and drop</strong> your CSV file
+                    </p>
+                    <input type="file" id="fileInput" accept=".csv" style="display: none;">
+                </div>
+
+                <div style="text-align: center; margin-top: 1.5rem;">
+                    <button class="btn btn-secondary" onclick="loadSampleData('viewer', handleSampleData)">
+                        📊 Try with Sample Data
+                    </button>
+                </div>
+            </div>
+
+            <div id="viewer-section" class="hidden">
+                <div class="card">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3 id="fileName"></h3>
+                        <button class="btn btn-secondary" onclick="clearFile()">Clear File</button>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table id="dataTable"></table>
+                    </div>
+                    <div class="pagination">
+                        <span id="pageInfo"></span>
+                        <div>
+                            <button class="btn" onclick="previousPage()" id="prevBtn">Previous</button>
+                            <button class="btn" onclick="nextPage()" id="nextBtn"
+                                style="margin-left: 0.5rem;">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEO Content Section -->
+        <div class="content-section">
+            <h2>Free Online CSV Viewer - View CSV Files Instantly</h2>
+            <p>
+                CSV Master's CSV Viewer is a powerful, free online tool that allows you to view and browse CSV
+                (Comma-Separated Values) files directly in your web browser. No software installation required, no data
+                uploaded to servers - everything happens securely in your browser.
+            </p>
+
+            <h3>What is a CSV File?</h3>
+            <p>
+                CSV (Comma-Separated Values) is a simple file format used to store tabular data, such as spreadsheets or
+                databases. Each line in a CSV file represents a row of data, and each value within that row is separated
+                by a comma. CSV files are widely used because they're simple, lightweight, and compatible with virtually
+                every data processing application.
+            </p>
+
+            <h3>Why Use Our CSV Viewer?</h3>
+            <p>
+                Traditional spreadsheet applications like Microsoft Excel or Google Sheets can be slow to open, require
+                installation, or may not be available on all devices. Our CSV Viewer solves these problems by providing
+                instant access to your CSV data through any web browser.
+            </p>
+
+            <h3>Key Features</h3>
+            <ul>
+                <li><strong>Instant Viewing:</strong> Upload your CSV file and see your data immediately in a clean,
+                    organized table format</li>
+                <li><strong>Paginated Interface:</strong> Browse large files easily with our paginated view showing 10
+                    rows per page</li>
+                <li><strong>100% Secure:</strong> All file processing happens in your browser - your data never leaves
+                    your device</li>
+                <li><strong>No Installation:</strong> Works directly in your web browser on any device</li>
+                <li><strong>Large File Support:</strong> Handle CSV files of any size without performance issues</li>
+                <li><strong>Free Forever:</strong> No subscriptions, no hidden fees, unlimited use</li>
+            </ul>
+
+            <h3>How to Use the CSV Viewer</h3>
+            <p><strong>Step 1:</strong> Click the upload area or drag and drop your CSV file</p>
+            <p><strong>Step 2:</strong> Your data appears instantly in a clean table format</p>
+            <p><strong>Step 3:</strong> Use the Previous/Next buttons to navigate through pages</p>
+            <p><strong>Step 4:</strong> Click "Clear File" when done to upload a new file</p>
+
+            <h3>Common Use Cases</h3>
+            <ul>
+                <li>Quick data inspection before importing into databases</li>
+                <li>Verifying exported data from applications</li>
+                <li>Checking CSV file structure and format</li>
+                <li>Previewing customer or sales data</li>
+                <li>Reviewing survey results and responses</li>
+                <li>Validating data exports from analytics tools</li>
+                <li>Inspecting log files in CSV format</li>
+                <li>Checking product catalogs and inventory lists</li>
+            </ul>
+
+            <h3>Privacy and Security</h3>
+            <p>
+                Your privacy is our top priority. When you upload a CSV file to our viewer, the file is processed
+                entirely in your web browser using JavaScript. No data is sent to our servers, stored in databases, or
+                shared with third parties. Once you close the browser tab, all data is immediately cleared from memory.
+            </p>
+
+            <h3>Browser Compatibility</h3>
+            <p>
+                CSV Viewer works on all modern web browsers including Chrome, Firefox, Safari, Edge, and Opera. It's
+                also fully responsive and works on mobile devices, though we recommend using a desktop or tablet for the
+                best experience with large datasets.
+            </p>
+
+            <h3>Frequently Asked Questions</h3>
+            <p><strong>Q: Is my data safe when using CSV Viewer?</strong></p>
+            <p>A: Absolutely! All file processing happens entirely in your browser. Your CSV files are never uploaded to
+                any server, ensuring complete privacy and security.</p>
+
+            <p><strong>Q: What file size can CSV Viewer handle?</strong></p>
+            <p>A: CSV Viewer can handle files of any size. The pagination feature ensures smooth performance even with
+                very large datasets containing thousands of rows.</p>
+
+            <p><strong>Q: Do I need to create an account?</strong></p>
+            <p>A: No account needed! CSV Viewer is completely free to use without any registration or sign-up required.
+            </p>
+
+            <p><strong>Q: Can I edit CSV files with this tool?</strong></p>
+            <p>A: CSV Viewer is designed for viewing only. For editing, you can use our Column Extractor to select
+                specific columns or export to your preferred spreadsheet application.</p>
+
+            <p><strong>Q: Does it work on mobile devices?</strong></p>
+            <p>A: Yes! CSV Viewer is fully responsive and works on smartphones and tablets, though we recommend using a
+                desktop for the best experience with large files.</p>
+
+            <h3>Related Tools</h3>
+            <p>Explore our other free CSV tools:</p>
+            <ul>
+                <li><a href="/column-extractor.html" style="color: var(--primary);">Column Extractor</a> - Extract
+                    specific columns from CSV files</li>
+                <li><a href="/csv-splitter.html" style="color: var(--primary);">CSV Splitter</a> - Split large CSV files
+                    into smaller chunks</li>
+                <li><a href="/data-converter.html" style="color: var(--primary);">Data Converter</a> - Convert CSV to
+                    JSON, XML, and other formats</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 CSV Master. All rights reserved. | <a href="/" style="color: var(--primary);">Home</a> | <a
+                href="/about.html" style="color: var(--primary);">About</a> | <a href="/contact.html"
+                style="color: var(--primary);">Contact</a></p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="/common.js"></script>
+    <script>
+        let csvData = [];
+        let currentPage = 1;
+        const rowsPerPage = 10;
+
+        // Initialize drag and drop
+        document.addEventListener('DOMContentLoaded', function () {
+            initDragAndDrop('upload-area', 'fileInput', handleFileUpload);
+        });
+
+        // File input change handler
+        document.getElementById('fileInput').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (file) {
+                handleFileUpload(file);
+            }
+        });
+
+        // Handle file upload
+        function handleFileUpload(file) {
+            const validation = validateCSVFile(file);
+            if (!validation.valid) {
+                showMessage('error', 'Invalid File', validation.errors[0], validation.suggestions);
+                return;
+            }
+
+            showProgress('Processing your CSV file...');
+
+            Papa.parse(file, {
+                header: true,
+                skipEmptyLines: true,
+                complete: function (results) {
+                    hideProgress();
+                    csvData = results.data;
+                    document.getElementById('fileName').textContent = file.name;
+                    document.getElementById('upload-section').classList.add('hidden');
+                    document.getElementById('viewer-section').classList.remove('hidden');
+                    currentPage = 1;
+                    renderTable();
+                    showMessage('success', 'File Loaded Successfully', `Loaded ${formatNumber(results.data.length)} rows`);
+                },
+                error: function (error) {
+                    hideProgress();
+                    showMessage('error', 'Parse Error', error.message, [
+                        'Make sure your file is a valid CSV',
+                        'Try opening it in Excel first to check for errors'
+                    ]);
+                }
+            });
+        }
+
+        // Handle sample data
+        function handleSampleData(data, filename) {
+            csvData = data;
+            document.getElementById('fileName').textContent = filename;
+            document.getElementById('upload-section').classList.add('hidden');
+            document.getElementById('viewer-section').classList.remove('hidden');
+            currentPage = 1;
+            renderTable();
+        }
+
+        function renderTable() {
+            if (csvData.length === 0) return;
+
+            const table = document.getElementById('dataTable');
+            const headers = Object.keys(csvData[0]);
+
+            let html = '<thead><tr>';
+            headers.forEach(header => {
+                html += `<th>${header}</th>`;
+            });
+            html += '</tr></thead><tbody>';
+
+            const start = (currentPage - 1) * rowsPerPage;
+            const end = start + rowsPerPage;
+            const pageData = csvData.slice(start, end);
+
+            pageData.forEach(row => {
+                html += '<tr>';
+                headers.forEach(header => {
+                    html += `<td>${row[header] || ''}</td>`;
+                });
+                html += '</tr>';
+            });
+
+            html += '</tbody>';
+            table.innerHTML = html;
+
+            const totalPages = Math.ceil(csvData.length / rowsPerPage);
+            document.getElementById('pageInfo').textContent =
+                `Showing ${start + 1} to ${Math.min(end, csvData.length)} of ${formatNumber(csvData.length)} entries`;
+
+            document.getElementById('prevBtn').disabled = currentPage === 1;
+            document.getElementById('nextBtn').disabled = currentPage === totalPages;
+        }
+
+        function previousPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                renderTable();
+            }
+        }
+
+        function nextPage() {
+            const totalPages = Math.ceil(csvData.length / rowsPerPage);
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderTable();
+            }
+        }
+
+        function clearFile() {
+            csvData = [];
+            currentPage = 1;
+            document.getElementById('upload-section').classList.remove('hidden');
+            document.getElementById('viewer-section').classList.add('hidden');
+            document.getElementById('fileInput').value = '';
+        }
+    </script>
+</body>
+
+</html>
