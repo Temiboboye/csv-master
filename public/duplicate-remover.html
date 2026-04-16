@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Duplicate Remover - Remove Duplicate CSV Rows Online Free | CSV Master</title>
+    <meta name="title" content="Duplicate Remover - Remove Duplicate CSV Rows Online Free | CSV Master">
+    <meta name="description"
+        content="Remove duplicate rows from CSV files by selecting a key column. Free online deduplication tool. Keep only unique entries effortlessly.">
+    <meta name="keywords"
+        content="remove csv duplicates, csv deduplication, remove duplicate rows, csv duplicate remover, deduplicate csv, clean csv data">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://csvmaster.com/duplicate-remover.html">
+    <meta property="og:title" content="Duplicate Remover - Remove Duplicate CSV Rows Online Free">
+    <meta property="og:description"
+        content="Remove duplicate rows from CSV files by selecting a key column. Free online deduplication tool.">
+    <meta property="og:image" content="/logo.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://csvmaster.com/duplicate-remover.html">
+    <meta property="twitter:title" content="Duplicate Remover - Remove Duplicate CSV Rows Online Free">
+    <meta property="twitter:description" content="Remove duplicate rows from CSV files. Free online tool.">
+    <meta property="twitter:image" content="/logo.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/logo.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/styles.css">
+
+    <style>
+        /* Duplicate Remover specific styles */
+        .key-columns-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .key-column-card {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-medium);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            justify-content: center;
+        }
+
+        .key-column-card:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .key-column-card.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .key-column-card .radio-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid var(--border-medium);
+            flex-shrink: 0;
+            position: relative;
+            transition: all 0.2s;
+        }
+
+        .key-column-card.selected .radio-dot {
+            border-color: var(--primary);
+        }
+
+        .key-column-card.selected .radio-dot::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-card .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-card .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .stat-card.success .stat-value {
+            color: var(--success);
+        }
+
+        .stat-card.danger .stat-value {
+            color: var(--error);
+        }
+
+        .key-info-bar {
+            background: var(--primary-light);
+            border: 1px solid var(--primary);
+            border-radius: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .no-duplicates-card {
+            background: var(--success-light);
+            border: 1px solid var(--success);
+            border-radius: 0.75rem;
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .no-duplicates-card h3 {
+            color: #065f46;
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .no-duplicates-card p {
+            color: #065f46;
+        }
+
+        .duplicates-table-container {
+            max-height: 350px;
+            overflow: auto;
+            border: 1px solid var(--border-light);
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .duplicates-table-container table {
+            margin: 0;
+        }
+
+        .duplicate-row {
+            background: #fef2f2;
+        }
+
+        .key-col-header {
+            background: var(--primary-light) !important;
+        }
+
+        .key-col-cell {
+            background: rgba(79, 70, 229, 0.04);
+        }
+
+        .analyze-btn-wrapper {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .section-title .icon {
+            color: var(--error);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <a href="/" class="logo">
+                <img src="/logo.png" alt="CSV Master Logo">
+                <span class="logo-text">CSV Master</span>
+            </a>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/csv-viewer.html">CSV Viewer</a>
+                <a href="/column-extractor.html">Column Extractor</a>
+                <a href="/csv-splitter.html">CSV Splitter</a>
+                <a href="/duplicate-remover.html">Duplicate Remover</a>
+                <a href="/data-converter.html">Data Converter</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h1>Duplicate Remover</h1>
+            <p class="subtitle">Remove duplicate rows from your CSV by selecting a column as the unique key</p>
+        </div>
+
+        <div id="app">
+            <div id="upload-section">
+                <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                    <h2>🔑 Upload CSV File</h2>
+                    <p style="color: var(--text-secondary); margin-top: 1rem;">Click to select or drag and drop your CSV
+                        file</p>
+                    <input type="file" id="fileInput" accept=".csv" style="display: none;">
+                </div>
+            </div>
+
+            <div id="dedup-section" class="hidden">
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3 id="fileName"></h3>
+                        <button class="btn btn-secondary" onclick="clearFile()">Clear File</button>
+                    </div>
+
+                    <!-- Step 1: Select Key Column -->
+                    <div id="step-select">
+                        <h3>Select Key Column</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                            Choose the column to use as the unique identifier. Rows with duplicate values in this column
+                            will be removed.
+                        </p>
+                        <div class="key-columns-grid" id="columnsGrid"></div>
+
+                        <div class="analyze-btn-wrapper">
+                            <button class="btn" id="analyzeBtn" onclick="analyzeDuplicates()" disabled>
+                                🔍 Find Duplicates
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Results -->
+                    <div id="step-results" class="hidden animate-fade-in">
+                        <!-- Stats -->
+                        <div class="stats-row" id="statsRow"></div>
+
+                        <!-- Key Info -->
+                        <div class="key-info-bar">
+                            <span>🔑</span>
+                            <span>Key Column: <strong id="keyColumnName"></strong></span>
+                        </div>
+
+                        <!-- No duplicates message -->
+                        <div id="noDuplicatesMsg" class="hidden no-duplicates-card">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">✅</div>
+                            <h3>No Duplicates Found!</h3>
+                            <p id="noDuplicatesText"></p>
+                        </div>
+
+                        <!-- Duplicates found -->
+                        <div id="duplicatesFound" class="hidden">
+                            <div class="section-title">
+                                <span class="icon">⚠️</span>
+                                <span id="duplicatesTitle"></span>
+                            </div>
+
+                            <div class="duplicates-table-container" id="duplicatesTableContainer"></div>
+
+                            <p id="moreRowsText" class="hidden"
+                                style="text-align: center; color: var(--text-secondary); font-size: 0.9rem; margin: 0.5rem 0;">
+                            </p>
+
+                            <!-- Download options -->
+                            <div class="card" style="margin-top: 1.5rem; background: var(--bg-secondary);">
+                                <h4 style="margin-bottom: 1rem;">Download Deduplicated File</h4>
+
+                                <div style="margin-bottom: 1rem;">
+                                    <label style="font-weight: 600; display: block; margin-bottom: 0.5rem;">Download
+                                        Format</label>
+                                    <div class="format-selector">
+                                        <label>
+                                            <input type="radio" name="format" value="csv" checked>
+                                            <span>CSV (Comma-separated)</span>
+                                        </label>
+                                        <label>
+                                            <input type="radio" name="format" value="txt">
+                                            <span>TXT (Tab-separated)</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div style="margin-bottom: 1.5rem;">
+                                    <label for="filename"
+                                        style="font-weight: 600; display: block; margin-bottom: 0.5rem;">Filename:</label>
+                                    <input type="text" id="filename" value="deduplicated_data">
+                                </div>
+
+                                <button class="btn" onclick="downloadDeduplicated()" style="width: 100%; justify-content: center;">
+                                    📥 Download Clean File
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEO Content Section -->
+        <div class="content-section">
+            <h2>Remove Duplicate Rows from CSV - Free Deduplication Tool</h2>
+            <p>
+                CSV Master's Duplicate Remover is a powerful, free online tool that identifies and removes duplicate rows
+                from your CSV files. Simply select a column as the unique key, and the tool will keep only the first
+                occurrence of each value, removing all subsequent duplicates. Download the clean, deduplicated data as
+                CSV or TXT format.
+            </p>
+
+            <h3>What is CSV Deduplication?</h3>
+            <p>
+                CSV deduplication is the process of identifying and removing duplicate rows from a dataset based on a key
+                column. A key column is a field that should contain unique values (like an email address, customer ID, or
+                phone number). When two or more rows share the same value in the key column, only the first occurrence is
+                kept and the rest are removed as duplicates.
+            </p>
+
+            <h3>Why Remove Duplicates from CSV Files?</h3>
+            <p>
+                Duplicate data can cause many problems in your workflows:
+            </p>
+            <ul>
+                <li><strong>Email Marketing:</strong> Sending multiple emails to the same person wastes resources and
+                    annoys recipients</li>
+                <li><strong>Data Analysis:</strong> Duplicates skew statistics and lead to inaccurate results</li>
+                <li><strong>Database Imports:</strong> Duplicate records can cause errors when importing into systems with
+                    unique constraints</li>
+                <li><strong>CRM Management:</strong> Multiple entries for the same customer create confusion and poor
+                    experiences</li>
+                <li><strong>Data Quality:</strong> Clean, deduplicated data is the foundation of reliable business
+                    decisions</li>
+                <li><strong>File Size:</strong> Removing duplicates can significantly reduce file sizes for easier
+                    handling</li>
+            </ul>
+
+            <h3>How to Remove Duplicates</h3>
+            <p><strong>Step 1:</strong> Upload your CSV file by clicking the upload area or dragging and dropping</p>
+            <p><strong>Step 2:</strong> Select the column that should contain unique values (the key column)</p>
+            <p><strong>Step 3:</strong> Click "Find Duplicates" to scan your data</p>
+            <p><strong>Step 4:</strong> Review the results — see how many duplicates were found and preview which rows
+                will be removed</p>
+            <p><strong>Step 5:</strong> Choose your download format (CSV or TXT) and download the clean file</p>
+
+            <h3>Key Features</h3>
+            <ul>
+                <li><strong>Visual Column Selection:</strong> Click on column cards to select your key column — the
+                    selected column is highlighted</li>
+                <li><strong>Duplicate Preview:</strong> See exactly which rows are duplicates before removing them</li>
+                <li><strong>Statistics Dashboard:</strong> View total rows, unique rows, and duplicate count at a
+                    glance</li>
+                <li><strong>Multiple Format Support:</strong> Download as CSV (comma-separated) or TXT (tab-separated)
+                    format</li>
+                <li><strong>Custom Filenames:</strong> Name your deduplicated file for better organization</li>
+                <li><strong>100% Secure:</strong> All processing happens in your browser — your data never leaves your
+                    device</li>
+            </ul>
+
+            <h3>Common Use Cases</h3>
+            <ul>
+                <li>Clean mailing lists by removing duplicate email addresses</li>
+                <li>Deduplicate customer databases by customer ID or email</li>
+                <li>Remove overlapping records after merging multiple CSV files</li>
+                <li>Clean survey responses by removing duplicate submissions</li>
+                <li>Audit data quality by identifying how many duplicates exist</li>
+                <li>Prepare import files by ensuring unique records for database systems</li>
+                <li>Remove duplicate product entries from inventory spreadsheets</li>
+                <li>Clean lead lists by phone number or company name</li>
+            </ul>
+
+            <h3>Privacy and Security</h3>
+            <p>
+                Your data privacy is our top priority. When you upload a CSV file to the Duplicate Remover, all
+                processing happens entirely in your web browser using JavaScript. No data is sent to our servers, stored
+                in databases, or shared with third parties. The deduplicated file is created locally on your device and
+                downloaded directly to your Downloads folder. Once you close the browser tab, all data is immediately
+                cleared from memory.
+            </p>
+
+            <h3>Frequently Asked Questions</h3>
+            <p><strong>Q: How does the duplicate detection work?</strong></p>
+            <p>A: You select a column as the "key" column. The tool scans every row and checks the value in that column.
+                If two or more rows share the same value, only the first occurrence is kept and the rest are flagged as
+                duplicates.</p>
+
+            <p><strong>Q: What happens to rows with empty values in the key column?</strong></p>
+            <p>A: Empty and blank values are treated as identical. So if multiple rows have an empty key column value,
+                only the first one is kept.</p>
+
+            <p><strong>Q: Can I use multiple columns as the key?</strong></p>
+            <p>A: Currently the tool supports single-column deduplication. For multi-column keys, you can use our Column
+                Extractor to first create a combined key column.</p>
+
+            <p><strong>Q: Is there a limit on file size?</strong></p>
+            <p>A: No file size limits! The tool handles files with tens of thousands of rows efficiently since everything
+                runs locally in your browser.</p>
+
+            <p><strong>Q: What happens to the original file?</strong></p>
+            <p>A: Your original file remains unchanged. The Duplicate Remover creates a new file with only unique rows,
+                leaving the original intact on your device.</p>
+
+            <h3>Related Tools</h3>
+            <p>Explore our other free CSV tools:</p>
+            <ul>
+                <li><a href="/csv-viewer.html" style="color: #4f46e5;">CSV Viewer</a> - View and browse CSV files with
+                    paginated interface</li>
+                <li><a href="/column-extractor.html" style="color: #4f46e5;">Column Extractor</a> - Extract specific
+                    columns from CSV files</li>
+                <li><a href="/csv-splitter.html" style="color: #4f46e5;">CSV Splitter</a> - Split large CSV files into
+                    smaller chunks</li>
+                <li><a href="/data-converter.html" style="color: #4f46e5;">Data Converter</a> - Convert CSV to JSON,
+                    XML, and other formats</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 CSV Master. All rights reserved. | <a href="/" style="color: #4f46e5;">Home</a> | <a
+                href="/about.html" style="color: #4f46e5;">About</a> | <a href="/contact.html"
+                style="color: #4f46e5;">Contact</a></p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="/common.js"></script>
+    <script>
+        let csvData = [];
+        let columns = [];
+        let selectedColumn = null;
+        let uniqueRows = [];
+        let duplicateRows = [];
+
+        // File upload handler
+        document.getElementById('fileInput').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            handleFile(file);
+        });
+
+        function handleFile(file) {
+            showProgress('Parsing CSV file...');
+
+            Papa.parse(file, {
+                header: true,
+                skipEmptyLines: true,
+                complete: function (results) {
+                    hideProgress();
+                    csvData = results.data;
+                    columns = Object.keys(csvData[0] || {});
+                    selectedColumn = null;
+                    uniqueRows = [];
+                    duplicateRows = [];
+
+                    document.getElementById('fileName').textContent = file.name;
+                    document.getElementById('filename').value = 'deduplicated_' + file.name.replace('.csv', '');
+                    document.getElementById('upload-section').classList.add('hidden');
+                    document.getElementById('dedup-section').classList.remove('hidden');
+                    document.getElementById('step-results').classList.add('hidden');
+
+                    renderColumns();
+                },
+                error: function (error) {
+                    hideProgress();
+                    showMessage('error', 'Parse Error', error.message);
+                }
+            });
+        }
+
+        function renderColumns() {
+            const grid = document.getElementById('columnsGrid');
+            grid.innerHTML = '';
+
+            columns.forEach(col => {
+                const card = document.createElement('div');
+                card.className = 'key-column-card' + (selectedColumn === col ? ' selected' : '');
+                card.innerHTML = `<span class="radio-dot"></span><span>${col}</span>`;
+                card.onclick = () => selectColumn(col);
+                grid.appendChild(card);
+            });
+        }
+
+        function selectColumn(col) {
+            selectedColumn = col;
+            document.getElementById('analyzeBtn').disabled = false;
+            // Reset results if re-selecting
+            document.getElementById('step-results').classList.add('hidden');
+            uniqueRows = [];
+            duplicateRows = [];
+            renderColumns();
+        }
+
+        function analyzeDuplicates() {
+            if (!selectedColumn) {
+                showMessage('warning', 'No Column Selected', 'Please select a key column first.');
+                return;
+            }
+
+            showProgress('Analyzing duplicates...');
+
+            setTimeout(() => {
+                const seen = new Set();
+                uniqueRows = [];
+                duplicateRows = [];
+
+                csvData.forEach((row, index) => {
+                    const key = String(row[selectedColumn] ?? '').trim();
+                    if (seen.has(key)) {
+                        duplicateRows.push({ ...row, _originalIndex: index });
+                    } else {
+                        seen.add(key);
+                        uniqueRows.push(row);
+                    }
+                });
+
+                hideProgress();
+                renderResults();
+            }, 100);
+        }
+
+        function renderResults() {
+            const resultsDiv = document.getElementById('step-results');
+            resultsDiv.classList.remove('hidden');
+
+            // Stats
+            document.getElementById('statsRow').innerHTML = `
+                <div class="stat-card">
+                    <span class="stat-value">${csvData.length.toLocaleString()}</span>
+                    <span class="stat-label">Total Rows</span>
+                </div>
+                <div class="stat-card success">
+                    <span class="stat-value">${uniqueRows.length.toLocaleString()}</span>
+                    <span class="stat-label">Unique Rows</span>
+                </div>
+                <div class="stat-card ${duplicateRows.length > 0 ? 'danger' : ''}">
+                    <span class="stat-value">${duplicateRows.length.toLocaleString()}</span>
+                    <span class="stat-label">Duplicates Found</span>
+                </div>
+            `;
+
+            // Key column name
+            document.getElementById('keyColumnName').textContent = selectedColumn;
+
+            if (duplicateRows.length === 0) {
+                // No duplicates
+                document.getElementById('noDuplicatesMsg').classList.remove('hidden');
+                document.getElementById('noDuplicatesText').textContent =
+                    `All values in the "${selectedColumn}" column are unique. Your data is already clean.`;
+                document.getElementById('duplicatesFound').classList.add('hidden');
+            } else {
+                // Duplicates found
+                document.getElementById('noDuplicatesMsg').classList.add('hidden');
+                document.getElementById('duplicatesFound').classList.remove('hidden');
+                document.getElementById('duplicatesTitle').textContent =
+                    `Duplicate Rows to Remove (${duplicateRows.length})`;
+
+                // Render duplicates table
+                const maxRows = 20;
+                const displayRows = duplicateRows.slice(0, maxRows);
+
+                let tableHTML = '<table><thead><tr><th>#</th>';
+                columns.forEach(col => {
+                    tableHTML += `<th class="${col === selectedColumn ? 'key-col-header' : ''}">${col}</th>`;
+                });
+                tableHTML += '</tr></thead><tbody>';
+
+                displayRows.forEach(row => {
+                    tableHTML += '<tr class="duplicate-row">';
+                    tableHTML += `<td style="color: var(--text-muted); font-size: 0.85rem;">${row._originalIndex + 1}</td>`;
+                    columns.forEach(col => {
+                        tableHTML += `<td class="${col === selectedColumn ? 'key-col-cell' : ''}">${row[col] || ''}</td>`;
+                    });
+                    tableHTML += '</tr>';
+                });
+
+                tableHTML += '</tbody></table>';
+                document.getElementById('duplicatesTableContainer').innerHTML = tableHTML;
+
+                // More rows text
+                if (duplicateRows.length > maxRows) {
+                    const moreText = document.getElementById('moreRowsText');
+                    moreText.classList.remove('hidden');
+                    moreText.textContent = `Showing ${maxRows} of ${duplicateRows.length} duplicate rows`;
+                } else {
+                    document.getElementById('moreRowsText').classList.add('hidden');
+                }
+            }
+
+            // Scroll to results
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function downloadDeduplicated() {
+            if (uniqueRows.length === 0) {
+                showMessage('warning', 'Nothing to Download', 'Please analyze duplicates first.');
+                return;
+            }
+
+            showProgress('Preparing download...');
+
+            try {
+                const format = document.querySelector('input[name="format"]:checked').value;
+                const filename = document.getElementById('filename').value || 'deduplicated_data';
+
+                let content, mimeType, extension;
+
+                if (format === 'csv') {
+                    content = Papa.unparse(uniqueRows);
+                    mimeType = 'text/csv;charset=utf-8;';
+                    extension = 'csv';
+                } else {
+                    const header = columns.join('\t');
+                    const rows = uniqueRows.map(row =>
+                        columns.map(col => row[col] || '').join('\t')
+                    );
+                    content = [header, ...rows].join('\n');
+                    mimeType = 'text/plain;charset=utf-8;';
+                    extension = 'txt';
+                }
+
+                // Add UTF-8 BOM for better Excel compatibility
+                const BOM = '\uFEFF';
+                const fullContent = BOM + content;
+
+                // Download method with Safari compatibility
+                let downloadUrl;
+                let useDataUri = false;
+
+                const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+
+                if (isSafari || content.length < 1000000) {
+                    const encodedContent = encodeURIComponent(fullContent);
+                    downloadUrl = `data:${mimeType},${encodedContent}`;
+                    useDataUri = true;
+                } else {
+                    const blob = new Blob([fullContent], { type: mimeType });
+                    downloadUrl = URL.createObjectURL(blob);
+                }
+
+                const link = document.createElement('a');
+                link.href = downloadUrl;
+                link.download = `${filename}.${extension}`;
+                link.style.display = 'none';
+
+                document.body.appendChild(link);
+                link.click();
+
+                setTimeout(() => {
+                    document.body.removeChild(link);
+                    if (!useDataUri) {
+                        URL.revokeObjectURL(downloadUrl);
+                    }
+                }, 100);
+
+                hideProgress();
+
+                const downloadPath = navigator.platform.includes('Mac') ?
+                    '~/Downloads/' :
+                    (navigator.platform.includes('Win') ? 'C:\\Users\\[username]\\Downloads\\' : '~/Downloads/');
+
+                const tips = [
+                    `File saved to your Downloads folder: ${downloadPath}${filename}.${extension}`,
+                    'Press Cmd+Option+L (Mac) or Ctrl+J (Windows) to open Downloads folder',
+                    'Or click the download icon in your browser to see the file'
+                ];
+
+                showMessage('success', 'Download Complete! 📁',
+                    `Successfully removed ${duplicateRows.length} duplicate(s). Downloaded ${uniqueRows.length} unique row(s).`,
+                    tips);
+            } catch (error) {
+                hideProgress();
+                showMessage('error', 'Download Failed', error.message,
+                    ['Please try again', 'Make sure you have analyzed duplicates first']);
+            }
+        }
+
+        function clearFile() {
+            csvData = [];
+            columns = [];
+            selectedColumn = null;
+            uniqueRows = [];
+            duplicateRows = [];
+            document.getElementById('upload-section').classList.remove('hidden');
+            document.getElementById('dedup-section').classList.add('hidden');
+            document.getElementById('step-results').classList.add('hidden');
+            document.getElementById('fileInput').value = '';
+            document.getElementById('analyzeBtn').disabled = true;
+        }
+
+        // Initialize drag and drop
+        initDragAndDrop('upload-section', 'fileInput', handleFile);
+    </script>
+</body>
+
+</html>
